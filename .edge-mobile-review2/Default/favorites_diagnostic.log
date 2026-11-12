@@ -1,0 +1,12 @@
+2026-11-12 06:12:40.707: [INFO] CurrentProfilePath: C:\xampp\htdocs\Final_year_project\.edge-mobile-review2\Default
+2026-11-12 06:12:40.707: [INFO] Profiles total count: 1
+2026-11-12 06:12:40.707: [INFO] Profile: name=Profile 1 path=C:\xampp\htdocs\Final_year_project\.edge-mobile-review2\Default lastActive=2026-11-12T06:12:40.686Z
+2026-11-12 06:12:40.707: [INFO] LastUsedProfileDir: C:\xampp\htdocs\Final_year_project\.edge-mobile-review2\Default
+2026-11-12 06:12:40.707: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\xampp\htdocs\Final_year_project\.edge-mobile-review2\Default lastActive=2026-11-12T06:12:40.686Z
+2026-11-12 06:12:40.707: [INFO] OnDoneLoading sync enabled: 0
+2026-11-12 06:12:40.707: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-12 06:12:40.707: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-12 06:12:40.707: [INFO] BookmarksSnapshot Startup total=3 bar=3 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-12 06:12:40.807: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-12 06:12:41.065: [INFO] VisibilityChanged: 0
+2026-11-12 06:12:43.830: [INFO] BookmarksSnapshot Shutdown total=3 bar=3 other=0 mobile=0 showBar=0 showBarNTP=1

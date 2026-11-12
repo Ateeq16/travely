@@ -1,0 +1,5 @@
+2026/11/12-11:16:54.761 cf0 Creating DB C:\xampp\htdocs\Final_year_project\.edge-final-mobile\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/11/12-11:16:54.876 cf0 Reusing MANIFEST C:\xampp\htdocs\Final_year_project\.edge-final-mobile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/11/12-11:16:55.826 2ed8 Level-0 table #5: started
+2026/11/12-11:16:55.830 2ed8 Level-0 table #5: 683273 bytes OK
+2026/11/12-11:16:55.832 2ed8 Delete type=0 #3
