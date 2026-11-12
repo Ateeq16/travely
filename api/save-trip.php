@@ -33,18 +33,16 @@ $interests = array_values(array_intersect(['Adventure','Nature','History','Shopp
 $tripId = isset($data['id']) && ctype_digit((string)$data['id']) ? (int)$data['id'] : 0;
 try {
   $pdo = db(); $pdo->beginTransaction();
-  $destStmt = $pdo->prepare('SELECT id FROM destinations WHERE LOWER(city)=LOWER(?) AND LOWER(country)=LOWER(?) LIMIT 1');
-  $destStmt->execute([$city,$country]); $destinationId = $destStmt->fetchColumn() ?: null;
   $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
   if ($tripId > 0) {
     $check = $pdo->prepare('SELECT id FROM trips WHERE id=? AND user_id=?');
     $check->execute([$tripId,(int)current_user()['id']]);
     if (!$check->fetchColumn()) { $pdo->rollBack(); http_response_code(404); echo json_encode(['error'=>'This saved trip was not found in your account.']); exit; }
-    $stmt = $pdo->prepare('UPDATE trips SET destination_id=?,destination_city=?,destination_country=?,departure_date=?,return_date=?,travelers=?,budget_amount=?,budget_currency=?,itinerary_json=? WHERE id=? AND user_id=?');
-    $stmt->execute([$destinationId,$city,$country,$depart ?: null,$return ?: null,$travelers,$budget,$currency,$json,$tripId,(int)current_user()['id']]);
+    $stmt = $pdo->prepare('UPDATE trips SET destination_city=?,destination_country=?,departure_date=?,return_date=?,travelers=?,budget_amount=?,budget_currency=?,itinerary_json=? WHERE id=? AND user_id=?');
+    $stmt->execute([$city,$country,$depart ?: null,$return ?: null,$travelers,$budget,$currency,$json,$tripId,(int)current_user()['id']]);
   } else {
-    $stmt = $pdo->prepare('INSERT INTO trips (user_id,destination_id,destination_city,destination_country,departure_date,return_date,travelers,budget_amount,budget_currency,itinerary_json) VALUES (?,?,?,?,?,?,?,?,?,?)');
-    $stmt->execute([(int)current_user()['id'],$destinationId,$city,$country,$depart ?: null,$return ?: null,$travelers,$budget,$currency,$json]);
+    $stmt = $pdo->prepare('INSERT INTO trips (user_id,destination_city,destination_country,departure_date,return_date,travelers,budget_amount,budget_currency,itinerary_json) VALUES (?,?,?,?,?,?,?,?,?)');
+    $stmt->execute([(int)current_user()['id'],$city,$country,$depart ?: null,$return ?: null,$travelers,$budget,$currency,$json]);
     $tripId = (int)$pdo->lastInsertId();
   }
   $start = $depart !== '' ? new DateTimeImmutable($depart) : null;

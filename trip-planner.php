@@ -18,7 +18,7 @@
         </span>
       </div>
     </div>
-    <form id="planner-form" data-planner-form>
+    <form id="planner-form" data-planner-form data-save-url="<?= e($basePath) ?>/api/save-trip.php" data-get-url="<?= e($basePath) ?>/api/get-trip.php" data-authenticated="<?= current_user() ? '1' : '0' ?>" data-csrf-token="<?= e(csrf_token()) ?>">
       <section class="planner-step active" data-step="1">
         <h2>Where would you like to go?</h2>
         <p>Pick a place to start. You can adjust the details later.</p>
