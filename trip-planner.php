@@ -18,7 +18,7 @@
         </span>
       </div>
     </div>
-    <form id="planner-form" data-planner-form data-save-url="<?= e($basePath) ?>/api/save-trip.php" data-get-url="<?= e($basePath) ?>/api/get-trip.php" data-authenticated="<?= current_user() ? '1' : '0' ?>" data-csrf-token="<?= e(csrf_token()) ?>">
+    <form id="planner-form" data-planner-form data-generate-url="<?= e($basePath) ?>/api/generate-trip.php" data-save-url="<?= e($basePath) ?>/api/save-trip.php" data-get-url="<?= e($basePath) ?>/api/get-trip.php" data-authenticated="<?= current_user() ? '1' : '0' ?>" data-csrf-token="<?= e(csrf_token()) ?>">
       <section class="planner-step active" data-step="1">
         <h2>Where would you like to go?</h2>
         <p>Pick a place to start. You can adjust the details later.</p>
@@ -49,7 +49,7 @@
       </section>
       <section class="planner-step" data-step="2">
         <h2>When are you heading off?</h2>
-        <p>Dates help us shape a comfortable pace.</p>
+        <p>Dates help us shape a comfortable pace. Itinerary drafts support trips up to 21 days.</p>
         <div class="form-grid">
           <label class="field">
             <span>Departure</span>
@@ -139,16 +139,20 @@
           </label>
           <?php endforeach; ?>
         </div>
+        <label class="field">
+          <span>Special requests <small>(optional)</small></span>
+          <textarea name="notes" rows="3" maxlength="500" placeholder="Accessibility needs, food preferences, or anything else to consider"></textarea>
+        </label>
       </section>
       <section class="planner-step" data-step="6">
         <h2>Ready to sketch your trip?</h2>
-        <p>Review the destination, then generate a flexible sample itinerary.</p>
+        <p>Review your trip details before generating an AI itinerary draft.</p>
         <div class="planner-review" data-planner-review>
         </div>
       </section>
       <div class="planner-actions">
         <button type="button" class="button button-outline" data-step-back disabled>← Back</button>
-        <span class="demo-note">Personal demo itinerary · estimated costs</span>
+        <span class="demo-note">AI itinerary draft · estimated costs</span>
         <button type="button" class="button button-primary" data-step-next>Continue →</button>
       </div>
     </form>
@@ -158,7 +162,7 @@
       <div>
         <span class="eyebrow">YOUR FIRST DRAFT</span>
         <h2 data-itinerary-title>Your itinerary</h2>
-        <p>Generated from sample planning data. Adjust it to suit your trip.</p>
+        <p>AI generated place and food suggestions with rough cost estimates. Hotel rates and availability are not live; confirm details before travel.</p>
       </div>
       <div class="result-actions">
         <button class="button button-outline button-small" data-edit-plan>Edit details</button>
@@ -167,6 +171,7 @@
     </div>
     <div class="itinerary-overview" data-itinerary-overview>
     </div>
+    <div class="trip-recommendations" data-trip-recommendations></div>
     <div class="itinerary-days" data-itinerary-days>
     </div>
     <div class="itinerary-tips">

@@ -54,7 +54,7 @@
 </script>
 <script src="assets/js/hotels.js?v=5" defer>
 </script>
-<script src="assets/js/planner.js" defer>
+<script src="assets/js/planner.js?v=6" defer>
 </script>
 <script src="assets/js/currency.js" defer>
 </script>

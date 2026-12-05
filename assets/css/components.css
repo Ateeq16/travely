@@ -620,6 +620,46 @@ fieldset legend {
   color:var(--navy);
   margin-top:5px
 }
+.trip-recommendations {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:12px;
+  margin:16px 0 22px
+}
+.trip-recommendation-card {
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+  background:#fff
+}
+.trip-recommendation-card h3 {
+  margin:0 0 10px;
+  font-size:14px;
+  color:var(--navy)
+}
+.trip-recommendation-card ul {
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  gap:12px
+}
+.trip-recommendation-card li b,.trip-recommendation-card li span {
+  display:block
+}
+.trip-recommendation-card li b {
+  font-size:12px;
+  color:var(--navy)
+}
+.trip-recommendation-card li span {
+  margin:3px 0 4px;
+  color:var(--muted);
+  font-size:11px
+}
+.trip-recommendations>small {
+  grid-column:1/-1;
+  color:var(--muted)
+}
 .itinerary-days {
   display:grid;
   gap:12px
