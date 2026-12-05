@@ -52,7 +52,7 @@
 </script>
 <script src="assets/js/flights.js" defer>
 </script>
-<script src="assets/js/hotels.js" defer>
+<script src="assets/js/hotels.js?v=5" defer>
 </script>
 <script src="assets/js/planner.js" defer>
 </script>

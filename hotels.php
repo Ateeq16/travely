@@ -1,155 +1,55 @@
-<?php $title='Hotels'; require 'includes/header.php'; ?>
+<?php
+$title='Hotels';
+$countryCodes = ['AE','PK','TR','GB','US','FR','IT','SA','TH','MY','ES','JP','DE','CA','AU'];
+$hotelCountry = strtoupper(trim((string)($_GET['countryCode'] ?? 'AE')));
+if (!in_array($hotelCountry, $countryCodes, true)) { $hotelCountry = 'AE'; }
+$roomConfig = explode(':', (string)($_GET['roomConfig'] ?? '1:2'));
+$hotelRooms = max(1, min(3, (int)($roomConfig[0] ?? 1)));
+$hotelAdults = max(1, min(4, (int)($roomConfig[1] ?? 2)));
+$hotelDestination = trim((string)($_GET['destination'] ?? 'Dubai'));
+$autoHotelSearch = (string)($_GET['autoSearch'] ?? '') === '1';
+$hotelCheckin = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($_GET['checkin'] ?? '')) ? $_GET['checkin'] : '';
+$hotelCheckout = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($_GET['checkout'] ?? '')) ? $_GET['checkout'] : '';
+require 'includes/header.php';
+?>
 <section class="page-hero page-hero-compact hero-hotels">
-  <div class="container">
-    <span class="eyebrow eyebrow-light">A PLACE TO LAND</span>
-    <h1>Find your kind of stay.</h1>
-    <p>Browse sample stays to shape the feel of your trip.</p>
-  </div>
+  <div class="container"><span class="eyebrow eyebrow-light">A PLACE TO LAND</span><h1>Find your kind of stay.</h1><p>Live hotel rates and property details from Nuitee.</p></div>
 </section>
 <section class="container page-search-overlap">
   <div class="panel">
-    <form data-hotel-search class="hotel-search">
-      <label class="field">
-        <span>Destination</span>
-        <input name="destination" placeholder="City or region" value="Dubai" required>
-      </label>
-      <label class="field">
-        <span>Check in</span>
-        <input type="date" name="checkin" required>
-      </label>
-      <label class="field">
-        <span>Check out</span>
-        <input type="date" name="checkout" required>
-      </label>
-      <label class="field">
-        <span>Rooms</span>
-        <select>
-          <option>1 room</option>
-          <option>2 rooms</option>
-          <option>3 rooms</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>Adults</span>
-        <select>
-          <option>2 adults</option>
-          <option>1 adult</option>
-          <option>3 adults</option>
-          <option>4 adults</option>
-        </select>
-      </label>
-      <button class="button button-primary" type="submit">Search sample stays →</button>
+    <form data-hotel-search class="hotel-search" data-auto-search="<?= $autoHotelSearch ? 'true' : 'false' ?>">
+      <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+      <label class="field"><span>Destination</span><input name="destination" placeholder="City" value="<?= e($hotelDestination) ?>" maxlength="100" required></label>
+      <label class="field"><span>Country</span><select name="countryCode" required>
+        <?php $countries=['AE'=>'United Arab Emirates','PK'=>'Pakistan','TR'=>'Türkiye','GB'=>'United Kingdom','US'=>'United States','FR'=>'France','IT'=>'Italy','SA'=>'Saudi Arabia','TH'=>'Thailand','MY'=>'Malaysia','ES'=>'Spain','JP'=>'Japan','DE'=>'Germany','CA'=>'Canada','AU'=>'Australia']; foreach($countries as $code=>$name): ?><option value="<?= e($code) ?>"<?= $hotelCountry===$code?' selected':'' ?>><?= e($name) ?></option><?php endforeach; ?>
+      </select></label>
+      <label class="field"><span>Check in</span><input type="date" name="checkin" value="<?= e($hotelCheckin) ?>" required></label>
+      <label class="field"><span>Check out</span><input type="date" name="checkout" value="<?= e($hotelCheckout) ?>" required></label>
+      <label class="field"><span>Adults per room</span><select name="adults"><?php foreach([1,2,3,4] as $count): ?><option value="<?= $count ?>"<?= $hotelAdults===$count?' selected':'' ?>><?= $count ?> <?= $count===1?'adult':'adults' ?></option><?php endforeach; ?></select></label>
+      <label class="field"><span>Rooms</span><select name="rooms"><?php foreach([1,2,3] as $count): ?><option value="<?= $count ?>"<?= $hotelRooms===$count?' selected':'' ?>><?= $count ?> <?= $count===1?'room':'rooms' ?></option><?php endforeach; ?></select></label>
+      <label class="field"><span>Currency</span><select name="currency"><option>USD</option><option selected>AED</option><option>PKR</option><option>EUR</option><option>GBP</option><option>SAR</option></select></label>
+      <label class="field"><span>Guest nationality</span><select name="guestNationality"><option value="PK" selected>Pakistan</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="IN">India</option><option value="SA">Saudi Arabia</option></select></label>
+      <button class="button button-primary" type="submit">Search live rates →</button>
     </form>
   </div>
   <div class="results-heading">
-    <div>
-      <span class="eyebrow">STAYS TO INSPIRE</span>
-      <h2>Comfort, character, and a good night's rest</h2>
-      <p>Illustrative stays and prices only. No live availability or reservations.</p>
-    </div>
-    <label class="sort-control">Sort by <select data-hotel-sort>
-        <option value="recommended">Recommended</option>
-        <option value="price">Lowest price</option>
-        <option value="rating">Highest rating</option>
-      </select>
-    </label>
+    <div><span class="eyebrow">NUITEE HOTEL INVENTORY</span><h2>Stays and available rooms</h2><p>Prices use your selected dates and guests. Select room searches the hotel name on Google in a new tab.</p></div>
+    <label class="sort-control">Sort by <select data-hotel-sort><option value="recommended">Recommended</option><option value="price">Lowest total price</option><option value="rating">Highest guest rating</option></select></label>
   </div>
   <div class="hotel-layout">
     <aside class="filter-panel">
       <h3>Refine your stay</h3>
-      <label class="field">
-        <span>Maximum nightly estimate</span>
-        <input type="range" min="50" max="600" value="600" data-price-filter>
-        <small>Up to $<b data-price-label>600</b> / night</small>
-      </label>
-      <fieldset>
-        <legend>Guest rating</legend>
-        <?php foreach(['5 stars','4+ stars','3+ stars'] as $i=>$v): ?>
-        <label class="check-option">
-          <input type="checkbox" value="<?= 5-$i ?>" data-rating-filter> <?= e($v) ?>
-        </label>
-        <?php endforeach; ?>
-      </fieldset>
-      <fieldset>
-        <legend>Property type</legend>
-        <?php foreach(['Hotel','Apartment','Guesthouse'] as $v): ?>
-        <label class="check-option">
-          <input type="checkbox" data-type-filter value="<?= e($v) ?>"> <?= e($v) ?>
-        </label>
-        <?php endforeach; ?>
-      </fieldset>
-      <fieldset>
-        <legend>Amenities</legend>
-        <?php foreach(['Wi-Fi','Pool','Breakfast'] as $v): ?>
-        <label class="check-option">
-          <input type="checkbox"> <?= e($v) ?>
-        </label>
-        <?php endforeach; ?>
-      </fieldset>
+      <label class="field"><span>Maximum total price</span><input type="range" min="0" max="10000" value="10000" data-price-filter><small>Up to <b data-price-label>10,000</b></small></label>
+      <fieldset><legend>Minimum guest rating</legend><select data-rating-filter><option value="0">Any rating</option><option value="7">7+</option><option value="8">8+</option><option value="9">9+</option></select></fieldset>
+      <fieldset><legend>Minimum hotel stars</legend><select data-stars-filter><option value="0">Any star category</option><option value="3">3+</option><option value="4">4+</option><option value="5">5 stars</option></select></fieldset>
+      <fieldset><legend>Room options</legend><label class="check-option"><input type="checkbox" data-refundable-filter> Refundable rates only</label><label class="check-option"><input type="checkbox" data-breakfast-filter> Breakfast included</label></fieldset>
     </aside>
-    <div class="hotel-results" data-hotel-results>
-      <?php
-      $hotels = [
-        [
-          'The Palm House', 'Palm Jumeirah, Dubai', '4.9',
-          'A calm, contemporary retreat with generous sea views.',
-          'Pool, Wi-Fi, Breakfast', '$245',
-          'photo-1571896349842-33c89424de2d', 'Hotel'
-        ],
-        [
-          'Al Seef Heritage Stay', 'Bur Dubai, Dubai', '4.7',
-          'A warm boutique stay close to the old creek and souks.',
-          'Wi-Fi, Breakfast, Courtyard', '$138',
-          'photo-1566073771259-6a8506099945', 'Hotel'
-        ],
-        [
-          'Marina View Residences', 'Dubai Marina, Dubai', '4.6',
-          'A bright apartment-style base near the waterfront.',
-          'Kitchen, Pool, Wi-Fi', '$172',
-          'photo-1522708323590-d24dbb6b0267', 'Apartment'
-        ],
-      ];
-      foreach ($hotels as $h):
-      ?>
-      <article class="hotel-card" data-price="<?= (int)filter_var($h[5],FILTER_SANITIZE_NUMBER_INT) ?>" data-rating="<?= e($h[2]) ?>" data-type="<?= e($h[7]) ?>">
-        <a class="hotel-image" href="destination-details.php?city=Dubai" style="--card-image:url('https://images.unsplash.com/<?= e($h[6]) ?>?auto=format&fit=crop&w=800&q=80')">
-          <span class="hotel-type">
-            <?= e($h[7]) ?>
-          </span>
-        </a>
-        <div class="hotel-info">
-          <div class="hotel-title-row">
-            <div>
-              <h3>
-                <?= e($h[0]) ?>
-              </h3>
-              <span>
-                <?= e($h[1]) ?>
-              </span>
-            </div>
-            <span class="rating-badge">★ <?= e($h[2]) ?>
-            </span>
-          </div>
-          <p>
-            <?= e($h[3]) ?>
-          </p>
-          <span class="amenities">
-            <?= e($h[4]) ?>
-          </span>
-          <div class="hotel-price-row">
-            <span>
-              <b>
-                <?= e($h[5]) ?>
-              </b> <small>/ night · estimate</small>
-            </span>
-            <button class="button button-outline button-small" data-demo-select>View details</button>
-          </div>
-        </div>
-      </article>
-      <?php endforeach; ?>
-      <p class="empty-state hidden" data-hotel-empty>No sample stays match those filters. Try a wider price range.</p>
+    <div class="hotel-results" data-hotel-results aria-live="polite">
+      <p class="hotel-search-meta hidden" data-hotel-meta></p>
+      <p class="empty-state" data-hotel-message>Choose destination, dates and guests, then search live rates.</p>
+      <p class="empty-state hidden" data-hotel-empty>No available stays match these filters.</p>
     </div>
   </div>
 </section>
-<?php require 'includes/footer.php'; ?>
 
+<?php require 'includes/footer.php'; ?>

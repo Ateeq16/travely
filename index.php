@@ -51,10 +51,17 @@
         <button class="button button-dark search-submit" type="submit">Search flights <span>→</span>
         </button>
       </form>
-      <form class="search-form" data-search-panel="hotels" action="hotels.php">
+      <form class="search-form" data-search-panel="hotels" action="hotels.php" method="get">
+        <input type="hidden" name="autoSearch" value="1">
         <label class="field">
           <span>Destination</span>
           <input name="destination" placeholder="City, region or hotel" required>
+        </label>
+        <label class="field">
+          <span>Country</span>
+          <select name="countryCode" required>
+            <option value="AE" selected>United Arab Emirates</option><option value="PK">Pakistan</option><option value="TR">Türkiye</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="FR">France</option><option value="IT">Italy</option><option value="SA">Saudi Arabia</option><option value="TH">Thailand</option><option value="MY">Malaysia</option>
+          </select>
         </label>
         <label class="field">
           <span>Check in</span>
@@ -66,10 +73,10 @@
         </label>
         <label class="field field-compact">
           <span>Rooms & guests</span>
-          <select>
-            <option>1 room · 2 guests</option>
-            <option>1 room · 1 guest</option>
-            <option>2 rooms · 4 guests</option>
+          <select name="roomConfig">
+            <option value="1:2">1 room · 2 guests</option>
+            <option value="1:1">1 room · 1 guest</option>
+            <option value="2:2">2 rooms · 4 guests</option>
           </select>
         </label>
         <button class="button button-dark search-submit" type="submit">Find a stay <span>→</span>

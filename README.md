@@ -24,7 +24,7 @@ For the detailed table map, relationships, data boundaries and import notes, see
 - Responsive sticky navigation, mobile menu and page navigation.
 - Homepage search tabs, input validation, date checks and route swapping.
 - Destination search and country, continent and category filters.
-- Hotel filters and sorting using sample property data.
+- Hotel inventory through Nuitee Connect: date-based room rates, hotel content/details, rate filters, prebook price confirmation, and sandbox booking simulation.
 - Six-step itinerary generator with sample estimates, print, edit and save.
 - Authenticated trip saving, viewing, editing and deletion using MySQL; guest planner saves remain local to that browser.
 - Account registration with password hashing, login/logout with session rotation, CSRF checks, profile/preferences updates, and owner-scoped My Trips.
@@ -33,7 +33,9 @@ For the detailed table map, relationships, data boundaries and import notes, see
 
 ## Limitations and future integration
 
-- Flight, hotel, attraction, currency, emergency and destination information is sample content. No live inventory, ticketing, hotel booking, exchange-rate feed or emergency dispatch is connected.
+- Hotel rates depend on the selected stay dates, guest count, currency and nationality. Nuitee Prebook rechecks the final rate and availability before confirmation.
+- Hotel API credentials are loaded from `includes/nuitee-secret.local.php`, which is excluded from version control. Replace the local sandbox key there if it has been rotated. The current booking button is deliberately sandbox-only and uses Nuitee's simulated payment method; production bookings require a production API key and a configured payment flow.
+- Nuitee's core Rates → Prebook → Book flow is free under its Terms of Service and 5000:1 search-to-book ratio; some location and pricing-index endpoints have separate charges. See Nuitee's current [pricing page](https://docs.nuitee.com/reference/api-pricing-usage-costs).
 - Visa and country-rule content is informational demonstration content. Always verify current requirements with official government and embassy sources.
 - Password reset/email verification, account deletion UX, staff content administration and production hardening remain future work.
 - Live provider integration requires approved partner accounts, server-side API credentials, provider-specific attribution/redirect behavior and a current retention/privacy policy. Never put provider secrets in JavaScript or browser-visible PHP.
