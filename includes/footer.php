@@ -43,7 +43,7 @@
   </div>
   <div class="container footer-bottom">
     <span>© <?= date('Y') ?> Travely. Plan smarter, travel further.</span>
-    <span>Demo experience · Sample travel information only</span>
+    
   </div>
 </footer>
 <div class="toast-region" aria-live="polite" aria-atomic="true">

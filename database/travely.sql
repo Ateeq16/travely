@@ -112,6 +112,21 @@ CREATE TABLE IF NOT EXISTS trip_preferences (
   CONSTRAINT fk_trip_preferences_trip FOREIGN KEY (trip_id) REFERENCES trips(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+-- Supports optional multi-city trips; the current planner saves one destination per trip.
+CREATE TABLE IF NOT EXISTS trip_destinations (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  trip_id BIGINT UNSIGNED NOT NULL,
+  destination_id BIGINT UNSIGNED NULL,
+  sequence_number SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  city VARCHAR(120) NOT NULL,
+  country VARCHAR(120) NOT NULL,
+  arrival_date DATE NULL,
+  departure_date DATE NULL,
+  UNIQUE KEY uq_trip_destination_sequence (trip_id, sequence_number),
+  CONSTRAINT fk_trip_destinations_trip FOREIGN KEY (trip_id) REFERENCES trips(id) ON DELETE CASCADE,
+  CONSTRAINT fk_trip_destinations_destination FOREIGN KEY (destination_id) REFERENCES destinations(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
 CREATE TABLE IF NOT EXISTS trip_interests (
   trip_id BIGINT UNSIGNED NOT NULL,
   interest VARCHAR(60) NOT NULL,

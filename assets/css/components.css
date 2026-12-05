@@ -1265,6 +1265,44 @@ fieldset legend {
 .profile-form {
   padding:30px
 }
+.nav-actions form,.mobile-auth form {
+  margin:0
+}
+.mobile-auth form button {
+  border:0;
+  background:transparent;
+  color:var(--navy);
+  font:inherit;
+  cursor:pointer;
+  padding:8px 0
+}
+.saved-trip-card {
+  flex-wrap:wrap
+}
+.saved-trip-card>div:first-child {
+  flex:1 1 58%
+}
+.saved-trip-detail,.booking-reference-form {
+  flex:1 1 100%;
+  border-top:1px solid var(--line);
+  padding-top:12px
+}
+.booking-reference-form summary {
+  color:var(--teal);
+  font-weight:700;
+  cursor:pointer
+}
+.booking-reference-form form {
+  align-items:end;
+  margin-top:14px
+}
+.booking-reference-form small {
+  grid-column:1/-1;
+  color:#758392
+}
+.saved-trip-detail p {
+  margin:8px 0 0
+}
 .form-section-heading {
   display:flex;
   justify-content:space-between;

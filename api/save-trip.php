@@ -22,8 +22,12 @@ if ($city === '' || strlen($city)>120 || $country === '' || strlen($country)>120
   http_response_code(422); echo json_encode(['error'=>'Check the destination, traveller count, currency, and budget fields.']); exit;
 }
 foreach (['depart'=>$depart,'return'=>$return] as $key=>$date) {
-  if ($date !== '' && (!preg_match('/^\d{4}-\d{2}-\d{2}$/',$date) || DateTime::createFromFormat('!Y-m-d',$date) === false)) {
-    http_response_code(422); echo json_encode(['error'=>'Enter valid travel dates.']); exit;
+  if ($date !== '') {
+    $parsedDate = preg_match('/^\d{4}-\d{2}-\d{2}$/',$date) ? DateTime::createFromFormat('!Y-m-d',$date) : false;
+    $dateErrors = DateTime::getLastErrors();
+    if (!$parsedDate || $parsedDate->format('Y-m-d') !== $date || ($dateErrors && ($dateErrors['warning_count'] || $dateErrors['error_count']))) {
+      http_response_code(422); echo json_encode(['error'=>'Enter valid travel dates.']); exit;
+    }
   }
 }
 if ($depart !== '' && $return !== '' && $return <= $depart) { http_response_code(422); echo json_encode(['error'=>'Return date must be after departure.']); exit; }
@@ -48,7 +52,7 @@ try {
   $start = $depart !== '' ? new DateTimeImmutable($depart) : null;
   $duration = $start && $return !== '' ? max(1,(int)$start->diff(new DateTimeImmutable($return))->days) : count($itinerary);
   $pref = $pdo->prepare('INSERT INTO trip_preferences (trip_id,origin_city,duration_days,budget_category,travel_pace,estimated_total,estimate_currency) VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE origin_city=VALUES(origin_city),duration_days=VALUES(duration_days),budget_category=VALUES(budget_category),travel_pace=VALUES(travel_pace),estimated_total=VALUES(estimated_total),estimate_currency=VALUES(estimate_currency)');
-  $pref->execute([$tripId,$origin ?: null,$duration ?: null,$budgetCategory,$pace,is_numeric($data['total'] ?? null)?(float)$data['total']:null,$currency]);
+  $pref->execute([$tripId,$origin ?: null,$duration ?: null,$budgetCategory,$pace,is_numeric($data['total'] ?? null)?(float)$data['total']:null,'USD']);
   $pdo->prepare('DELETE FROM trip_interests WHERE trip_id=?')->execute([$tripId]);
   $interestStmt = $pdo->prepare('INSERT INTO trip_interests (trip_id,interest) VALUES (?,?)');
   foreach ($interests as $interest) { $interestStmt->execute([$tripId,$interest]); }

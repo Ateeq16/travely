@@ -39,7 +39,6 @@ $title='Log in'; require 'includes/header.php';
       <label class="field"><span>Email address</span><input type="email" name="email" autocomplete="email" maxlength="254" value="<?= e($email) ?>" required></label>
       <label class="field"><span>Password</span><input type="password" name="password" autocomplete="current-password" required></label>
       <button class="button button-primary button-full" type="submit">Log in →</button>
-      <div class="auth-divider"><span>SECURE PHP SESSION</span></div>
       <p class="auth-switch">New to Travely? <a href="register.php">Create an account</a></p>
     </form>
   </div>

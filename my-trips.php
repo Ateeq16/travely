@@ -23,10 +23,10 @@ $title='My trips'; require 'includes/header.php';
     <?php else: foreach ($trips as $trip): ?>
       <article class="saved-trip-card">
         <div><h3><?= e($trip['destination_city']) ?>, <?= e($trip['destination_country']) ?></h3>
-          <p><?= e($trip['departure_date'] ?: 'Dates flexible') ?><?= $trip['return_date']?' – '.e($trip['return_date']):'' ?> · <?= (int)$trip['travelers'] ?> traveller(s)<?php if ($trip['estimated_total'] !== null): ?> · Estimated total <?= e($trip['budget_currency']) ?> <?= number_format((float)$trip['estimated_total'],0) ?><?php endif; ?></p>
+          <p><?= e($trip['departure_date'] ?: 'Dates flexible') ?><?= $trip['return_date']?' – '.e($trip['return_date']):'' ?> · <?= (int)$trip['travelers'] ?> traveller(s)<?php if ($trip['estimated_total'] !== null): ?> · Estimated total ~USD <?= number_format((float)$trip['estimated_total'],0) ?><?php endif; ?><?php if ($trip['budget_amount'] !== null): ?> · Budget <?= e($trip['budget_currency']) ?> <?= number_format((float)$trip['budget_amount'],0) ?><?php endif; ?></p>
           <?php if ($trip['budget_category']): ?><small><?= e($trip['budget_category']) ?> budget · <?= e($trip['travel_pace'] ?: 'Balanced') ?> pace · estimates only</small><?php endif; ?>
         </div>
-        <div class="saved-trip-actions"><a href="trip-planner.php?edit-db=<?= (int)$trip['id'] ?>">Edit trip</a>
+        <div class="saved-trip-actions"><a href="trip-details.php?id=<?= (int)$trip['id'] ?>">View plan</a><a href="trip-planner.php?edit-db=<?= (int)$trip['id'] ?>">Edit trip</a>
           <form method="post" action="delete-trip.php" onsubmit="return confirm('Delete this saved trip and its booking references?')"><?= csrf_field() ?><input type="hidden" name="trip_id" value="<?= (int)$trip['id'] ?>"><button type="submit">Delete</button></form>
         </div>
         <?php if (!empty($refsByTrip[$trip['id']])): ?><div class="saved-trip-detail"><b>Booking references</b><?php foreach($refsByTrip[$trip['id']] as $ref): ?><p><?= e(ucfirst($ref['booking_type'])) ?> · <?= e($ref['provider_name']) ?> · <span><?= e($ref['reference_code']) ?></span></p><?php endforeach; ?></div><?php endif; ?>

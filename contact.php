@@ -22,7 +22,7 @@
       <span>◇</span>
       <div>
         <small>Typical response</small>
-        <b>Within 1–2 working days (demo)</b>
+        <b>Within 1–2 working days</b>
       </div>
     </div>
   </div>
@@ -49,7 +49,7 @@
       <textarea name="message" rows="5" required minlength="10" placeholder="Tell us a little about it...">
       </textarea>
     </label>
-    <button class="button button-primary" type="submit">Send demo message →</button>
+    <button class="button button-primary" type="submit">Send message →</button>
     <div class="auth-message" data-contact-message>
     </div>
     <small class="small-muted">Demo only. Your message will not leave this browser.</small>
